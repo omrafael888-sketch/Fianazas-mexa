@@ -1,0 +1,11 @@
+workflows:
+  android:
+    name: APK Android
+    environment:
+      flutter: stable
+      java: 17
+    scripts:
+      - unzip -o *.zip -d app
+      - cd app && flutter pub get && flutter build apk --release
+    artifacts:
+      - app/build/app/outputs/flutter-apk/app-release.apk
